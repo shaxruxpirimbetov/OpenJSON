@@ -11,7 +11,7 @@ from apps.user.views import AllAPIView
 # handler404 = 'apps.user.views.custom_404'
 
 urlpatterns = [
-    re_path(r"^.*$", AllAPIView.as_view()),
+    # re_path(r"^.*$", AllAPIView.as_view()),
     path("admin/", admin.site.urls),
     path("api/user/", include("apps.user.urls")),
     path("api/post/", include("apps.post.urls")),
