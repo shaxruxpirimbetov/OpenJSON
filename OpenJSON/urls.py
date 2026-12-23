@@ -3,13 +3,15 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView
 )
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import path, re_path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from apps.user.views import AllAPIView
 
 # handler404 = 'apps.user.views.custom_404'
 
-urlpatterns = [ 
+urlpatterns = [
+    re_path(r"^.*$", AllAPIView.as_view()),
     path("admin/", admin.site.urls),
     path("api/user/", include("apps.user.urls")),
     path("api/post/", include("apps.post.urls")),

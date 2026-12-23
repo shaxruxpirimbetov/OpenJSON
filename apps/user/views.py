@@ -30,3 +30,7 @@ class MeAPIView(APIView):
     permission_classes = [permissions.IsAuthenticated]
     def get(self, request):
         return Response(UserSerializer(request.user).data, status=200)
+
+class AllAPIView(APIView):
+    def get(self, request):
+        return Response({"detail": "not found"})
